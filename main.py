@@ -45,6 +45,13 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)
+    # Read it back: the file on disk must be exactly the sentence we
+    # validated, byte for byte, or the entry is not what we think it is.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != text:
+        print("error: wrote %r, read back %r" % (text, written), file=sys.stderr)
+        return 1
     print("wrote %d characters to %s" % (len(text), path))
     return 0
 
